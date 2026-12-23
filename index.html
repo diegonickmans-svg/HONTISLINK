@@ -245,6 +245,11 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
 .whres{min-height:1.4em;margin:4px 0 0;font:400 26px/1.2 'Lilita One'}
 .whres.g{color:#5aff7a;text-shadow:0 0 14px #2aff5a99}.whres.r{color:#ff6a5a;text-shadow:0 0 14px #ff2a1a99}
 #whGo:disabled{opacity:.5}
+/* startballen boven de waas */
+.echo{position:absolute;z-index:3;pointer-events:none;display:flex}
+.echo .c{width:100%;height:100%}
+.echo .c::after{content:"";position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:calc(var(--ch)*.92);height:calc(var(--ch)*.92);transform:translate(-50%,-50%);background:none;mix-blend-mode:normal;border-radius:50%;box-shadow:0 0 0 .4cqw #7ee8ff,0 0 2cqw #4dc8ff;animation:echo 1.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes echo{to{box-shadow:0 0 0 .5cqw #fff,0 0 3cqw #7ee8ff}}
 /* wedstrijd */
 .sb{display:none;grid-template-columns:repeat(var(--n),minmax(0,1fr)) auto;gap:1cqw;align-items:stretch}
 :root.match .sb{display:grid}
@@ -435,8 +440,8 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
  <div class="stars-i"><div><svg viewBox="0 0 100 100"><use href="#star"/></svg>+1 rij<br>+3 lijnen</div><div><svg viewBox="0 0 100 100"><use href="#star2"/></svg>+2 rijen<br>+6 lijnen</div><div><svg viewBox="0 0 100 100"><use href="#star3"/></svg>+3 rijen<br>+9 lijnen</div></div>
  <h4>Lijnen</h4><p>5 vaste lijnen en tot 15 extra lijnen die opengaan via de sterren.</p><div class="lines-i" id="linesI"></div>
  <h4>Golden Spins</h4>
- <p>6 of meer gouden ballen in het open deel starten de Golden Spins op 40 vakken in 8 rijen. Hoeveel rijen er bij de start open zijn, hangt af van het aantal ballen waarmee je de bonus opende.</p>
- <p>Je begint met 5 spins. Alle ballen blijven liggen tot de bonus voorbij is, zowel in het open deel als achter de rode waas. Het getal links van een rij is het aantal ballen dat je nodig hebt om de volgende rij vrij te spelen, tot 5 extra rijen.</p>
+ <p>6 of meer gouden ballen in het open deel starten de Golden Spins op 40 vakken in 8 rijen. Hoeveel rijen er bij de start open zijn, hangt af van het aantal ballen waarmee je de bonus opende. Lagen er startballen in rijen die de sterren hadden geopend, dan worden die altijd uitbetaald: ze lichten op boven de rode waas. Voor het vrijspelen van rijen tellen ze pas mee als hun rij open is.</p>
+ <p>Je begint met 5 spins. Alle ballen blijven liggen tot de bonus voorbij is, zowel in het open deel als achter de rode waas. Nieuwe ballen kunnen overal vallen, ook achter de rode waas, maar daar tellen ze pas mee als hun rij vrijgespeeld is. Het getal links van een rij is het aantal ballen dat je nodig hebt om de volgende rij vrij te spelen; de ballen die daar al lagen, tellen dan mee.</p>
  <p>Alleen ballen in open rijen worden uitbetaald. De bonus stopt als je spins op zijn, of als alle 40 vakken een bal hebben. Mogelijke waarden op een bal: 1, 2, 3, 4, 5, 10, 15, 20, 50 of 100 keer je inzet.</p>
  <h4>Speciale symbolen</h4><p>Ze werken in deze volgorde:</p>
  <div class="mods-i"><div><svg viewBox="0 0 100 100"><use href="#sp-bolt"/></svg><span>Verandert zichzelf en tot 8 vakken eromheen in gouden ballen, ook achter de waas.</span></div>
@@ -503,7 +508,7 @@ function evalGrid(g,bet,R){
  return wins;
 }
 const orbCount=(g,R)=>countIn(g,R,x=>x.s==='orb');
-const BSPINS=5;let BP=.02,SPP=.006;
+const BSPINS=5;let BP=.015,SPP=.006;
 const NEXTV=v=>{const i=ORBV.indexOf(v);return i<0||i===ORBV.length-1?v:ORBV[i+1]};
 const special=()=>{const r=Math.random();if(r<.4)return{s:'sp',sp:'bolt'};if(r<.65)return{s:'sp',sp:'up'};const q=Math.random();return{s:'sp',sp:'spin',n:q<.5?2:q<.8?3:q<.95?4:5}};
 const startRows=n=>{let R=BASE;while(R<ROWS&&n>=nLines(R))R++;return R};
@@ -511,8 +516,10 @@ const JPNEED={GRAND:3,MAJOR:2,MINOR:1,MINI:1};
 const JPV={MINI:10,MINOR:50,MAJOR:1500,GRAND:10000};
 function bonusSim(g,R0,bet){
  const H=g.map(col=>col.map(x=>x.s==='orb'));
+ const T=g.map(col=>col.map((x,r)=>x.s==='orb'&&r>=ROWS-R0)); // startballen tellen altijd mee
  let R=startRows(orbCount(g,R0));
- const act=()=>{let n=0;for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r])n++;return n};
+ const inA=(c,r)=>r>=ROWS-R||T[c][r];
+ const act=()=>{let n=0;for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r])n++;return n}; // alleen open rijen tellen voor vrijspelen
  const all=()=>H.flat().filter(Boolean).length;
  const unlock=()=>{while(R<ROWS&&act()>=nLines(R))R++};
  unlock();let sp=BSPINS;
@@ -524,7 +531,7 @@ function bonusSim(g,R0,bet){
   unlock();
  }
  let v=0;const mk={GRAND:0,MAJOR:0,MINOR:0,MINI:0};
- for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r]){v+=g[c][r].v*bet;if(g[c][r].jp)mk[g[c][r].jp]++}
+ for(let c=0;c<5;c++)for(let r=0;r<ROWS;r++)if(H[c][r]&&inA(c,r)){v+=g[c][r].v*bet;if(g[c][r].jp)mk[g[c][r].jp]++}
  const won=[];for(const j in JPNEED)if(mk[j]>=JPNEED[j]){won.push(j);v+=JPV[j]}
  return{v,R,won};
 }
@@ -837,15 +844,23 @@ async function bonus(b,A){
  $('#bigT').className='t2';setMsg('GOLDEN SPINS');await banner('GOLDEN SPINS',BSPINS+' spins · elke bal blijft liggen',true);
  document.documentElement.classList.add('inb');grid.classList.add('bonus');
  const H=G.map(col=>col.map(x=>x.s==='orb'));
+ const T=G.map(col=>col.map((x,r)=>x.s==='orb'&&r>=ROWS-R)); // startballen: tellen altijd mee
+ const inA=(c,r)=>r>=ROWS-R||T[c][r];
  const put=(c,r,o,cls)=>{const t=document.createElement('div');t.innerHTML=cellHTML(o,b);const n=t.firstElementChild;cls.split(' ').forEach(k=>k&&n.classList.add(k));cellEl(c,r).replaceWith(n);return n};
  for(let c=0;c<5;c++)for(let r=0;r<ROWS;r++)if(!H[c][r]&&isStar(G[c][r].s)){G[c][r]=fruit();put(c,r,G[c][r],'')}
  setRows(startRows(trig));await sl(450);
+ // startballen achter de waas zichtbaar boven de waas tonen
+ const gbox=$('#gbox');
+ const echoes=()=>{gbox.querySelectorAll('.echo').forEach(e=>e.remove());const gr=gbox.getBoundingClientRect();
+  for(let c=0;c<5;c++)for(let r=0;r<ROWS-R;r++)if(T[c][r]){const e=cellEl(c,r).getBoundingClientRect(),d=document.createElement('div');d.className='echo';
+   d.style.cssText=`left:${e.left-gr.left}px;top:${e.top-gr.top}px;width:${e.width}px;height:${e.height}px`;d.innerHTML=cellHTML(G[c][r],b);d.firstElementChild.classList.add('lk');gbox.appendChild(d)}};
+ echoes();const reEcho=()=>echoes();addEventListener('resize',reEcho);
  const mark=()=>H.forEach((col,c)=>col.forEach((h,r)=>cellEl(c,r).classList.toggle('lk',h)));
- const act=()=>{let n=0;for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r])n++;return n};
+ const act=()=>{let n=0;for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r])n++;return n}; // alleen open rijen tellen voor vrijspelen
  const all=()=>H.flat().filter(Boolean).length;
- const marks=()=>{const m={GRAND:0,MAJOR:0,MINOR:0,MINI:0};for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r]&&G[c][r].jp)m[G[c][r].jp]++;return m};
+ const marks=()=>{const m={GRAND:0,MAJOR:0,MINOR:0,MINI:0};for(let c=0;c<5;c++)for(let r=0;r<ROWS;r++)if(H[c][r]&&inA(c,r)&&G[c][r].jp)m[G[c][r].jp]++;return m};
  const won=()=>{const m=marks();return Object.keys(JPNEED).filter(j=>m[j]>=JPNEED[j])};
- const live=()=>{let t=0;for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++)if(H[c][r])t+=G[c][r].v*b;won().forEach(j=>t+=jpVal(j));return round(t)};
+ const live=()=>{let t=0;for(let c=0;c<5;c++)for(let r=0;r<ROWS;r++)if(H[c][r]&&inA(c,r))t+=G[c][r].v*b;won().forEach(j=>t+=jpVal(j));return round(t)};
  const PPID={GRAND:'#ppG',MAJOR:'#ppMa',MINOR:'#ppMi',MINI:'#ppMn'};
  let sp=BSPINS;
  const upd=()=>{$('#win').textContent=fmt(live());$('#rsn').textContent=sp;$('#ballN').textContent=act();$('#ballT').textContent=R<ROWS?'/'+nLines(R):'';
@@ -853,7 +868,7 @@ async function bonus(b,A){
  async function unlock(){
   while(R<ROWS&&act()>=nLines(R)){
    await sl(380);setRows(R+1);snd.up(R);const r=ROWS-R;await sl(420);
-   for(let c=0;c<5;c++)if(H[c][r]){const e=cellEl(c,r);e.classList.remove('got');void e.offsetWidth;e.classList.add('got');snd.coin();await sl(160)}
+   echoes();for(let c=0;c<5;c++)if(H[c][r]&&!T[c][r]){const e=cellEl(c,r);e.classList.remove('got');void e.offsetWidth;e.classList.add('got');snd.coin();await sl(160)}
    upd();
   }
  }
@@ -892,6 +907,7 @@ async function bonus(b,A){
   for(const[c,r,o]of sps.filter(x=>x[2].sp==='up')){
    await sl(450);cellEl(c,r).classList.add('fire');snd.fan();await sl(650);
    for(let k=0;k<5;k++)for(let q=0;q<ROWS;q++)if(H[k][q]&&G[k][q].v<100){G[k][q].v=NEXTV(G[k][q].v);put(k,q,G[k][q],'lk got')}
+   echoes();gbox.querySelectorAll('.echo .c').forEach(e=>e.classList.add('got'));
    G[c][r]=fruit();put(c,r,G[c][r],'land');upd();await sl(400);
   }
   for(const[c,r,o]of sps.filter(x=>x[2].sp==='spin')){
@@ -904,8 +920,8 @@ async function bonus(b,A){
  $('#rs').classList.remove('on');$('#wl').style.display='';
  await sl(500);
  let total=0;
- for(let c=0;c<5;c++)for(let r=ROWS-R;r<ROWS;r++){
-  if(!H[c][r])continue;
+ for(let c=0;c<5;c++)for(let r=0;r<ROWS;r++){
+  if(!H[c][r]||!inA(c,r))continue;
   total=round(total+G[c][r].v*b);
   const e=cellEl(c,r);e.classList.remove('got');void e.offsetWidth;e.classList.add('got');zap(e,$('#wbox'));
   $('#win').textContent=fmt(total);snd.zap();await sleep(fast?60:G[c][r].jp?320:150);
@@ -916,6 +932,7 @@ async function bonus(b,A){
  pend=round(pend+total);save();hud();
  await bigWin(total,b,W.includes('GRAND')?'GRAND JACKPOT':W.includes('MAJOR')?'MAJOR JACKPOT':'WINNER');
  document.documentElement.classList.remove('inb');document.querySelectorAll('.jp em.pp i').forEach(d=>d.classList.remove('on'));
+ removeEventListener('resize',reEcho);gbox.querySelectorAll('.echo').forEach(e=>e.remove());
  grid.classList.remove('bonus');grid.querySelectorAll('.lk,.got,.fire').forEach(e=>e.classList.remove('lk','got','fire'));
 }
 
