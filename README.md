@@ -28,5 +28,5 @@ Elk toestel bewaart zijn eigen saldo en jackpots.
 
 ## Een nieuwe versie zetten
 Vervang `index.html` in de GitHub-repository; Vercel zet de nieuwe versie automatisch online.
-Verhoog bij een nieuwe versie in `sw.js` de naam `hontislink-v10` naar `hontislink-v11` (enzovoort),
+Verhoog bij een nieuwe versie in `sw.js` de naam `hontislink-v11` naar `hontislink-v12` (enzovoort),
 zodat telefoons de oude versie niet blijven gebruiken.

@@ -150,7 +150,9 @@ button:focus-visible{outline:3px solid #4df0ff;outline-offset:2px}
 .spin.wait{animation:wait 1.1s ease-in-out infinite}@keyframes wait{50%{transform:scale(1.03);box-shadow:0 0 0 1cqw #fff2a6,0 0 0 1.6cqw #7a4400,0 1.6cqw 3cqw #000a,0 0 9cqw #ffd23a,inset 0 -2cqw 3cqw #5a0004,inset 0 1.4cqw 1.6cqw #ffe0b088}}
 .spin svg{width:max(28px,8cqw);height:max(28px,8cqw);fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .4cqw 0 #6a0006)}
 .spin.go svg{animation:rot .6s linear infinite}.spin.auto{box-shadow:0 0 0 1cqw #4df0ff,0 0 0 1.6cqw #0a5a7a,0 1.6cqw 3cqw #000a,0 0 6cqw #4df0ff88,inset 0 -2cqw 3cqw #5a0004,inset 0 1.4cqw 1.6cqw #ffe0b088}
-.spin span{font:400 max(26px,8cqw)/1 'Lilita One';color:#fff;letter-spacing:.04em;text-shadow:0 .5cqw 0 #6a0006}
+.spin span{font:400 max(26px,8cqw)/1 'Lilita One';color:#fff;letter-spacing:.04em;text-shadow:0 .5cqw 0 #6a0006;white-space:nowrap}
+.spin.claim{background:radial-gradient(ellipse 80% 120% at 50% 15%,#9dffb0 0,#22c24a 40%,#0a8a2c 72%,#04501a 100%);box-shadow:0 0 0 .9cqw #ffd75a,0 0 0 1.5cqw #7a4400,0 1.6cqw 3cqw #000a,0 0 7cqw #3aff7a99,inset 0 -2cqw 3cqw #033a12,inset 0 1.4cqw 1.6cqw #e0ffe888;animation:wait 1s ease-in-out infinite}
+.spin.claim svg{display:none}.spin.claim span{font-size:max(22px,6.6cqw);text-shadow:0 .5cqw 0 #033a12}
 @keyframes rot{to{transform:rotate(360deg)}}
 .foot{display:flex;align-items:center;gap:1.6cqw;padding:0 1cqw .2cqw}.foot .fsp{flex:1}
 .foot p{margin:0;font-size:max(12px,2.6cqw);color:#b897d8;text-align:center}
@@ -307,11 +309,11 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
  <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ae860"/><stop offset="1" stop-color="#1c7a1c"/></linearGradient>
  <radialGradient id="gM" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#6fd86a"/><stop offset="1" stop-color="#145a18"/></radialGradient>
  <radialGradient id="gF" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffb0a8"/><stop offset=".5" stop-color="#f2454a"/><stop offset="1" stop-color="#a80e26"/></radialGradient>
- <linearGradient id="gS" x1="0" y1="0" x2=".2" y2=".13" spreadMethod="repeat"><stop offset="0" stop-color="#ffc23a"/><stop offset=".48" stop-color="#ff9a1a"/><stop offset=".52" stop-color="#f2320a"/><stop offset="1" stop-color="#d41a00"/></linearGradient>
+ <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc83a"/><stop offset=".3" stop-color="#ff7a12"/><stop offset=".62" stop-color="#f2380a"/><stop offset="1" stop-color="#b40800"/></linearGradient><linearGradient id="gS2" x1="0" y1="0" x2=".16" y2=".16" spreadMethod="repeat"><stop offset="0" stop-color="#c80800" stop-opacity="0"/><stop offset=".45" stop-color="#c80800" stop-opacity="0"/><stop offset=".6" stop-color="#c80800" stop-opacity=".45"/><stop offset=".9" stop-color="#c80800" stop-opacity=".45"/><stop offset="1" stop-color="#c80800" stop-opacity="0"/></linearGradient>
  <radialGradient id="gGold" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff7c8"/><stop offset=".35" stop-color="#ffd23a"/><stop offset=".75" stop-color="#d08a00"/><stop offset="1" stop-color="#7a4600"/></radialGradient>
  <radialGradient id="gStar" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd43a"/><stop offset="1" stop-color="#e07a00"/></radialGradient>
  <g id="grp"><circle r="12.5" fill="url(#gB)" stroke="#000" stroke-width="3.5"/><circle cx="-4.5" cy="-4.5" r="3.2" fill="#fff" opacity=".85"/></g>
- <path id="p7" d="M18 16H84V30C68 46 58 64 54 86H30C34 64 46 46 58 32H18Z"/>
+ <path id="p7" d="M14 10H88V28C71 41 58 60 55 89H28C30 66 42 46 59 31H32V39H14Z"/>
  <polygon id="pst" points="50,4 61.5,36 95,36 68,56.5 78.5,90 50,70 21.5,90 32,56.5 5,36 38.5,36"/>
  <path id="bdg" d="M50 14L86 35V88L50 70L14 88V35Z"/>
  <radialGradient id="gBd" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".6" stop-color="#e3101c"/><stop offset="1" stop-color="#8a0008"/></radialGradient>
@@ -353,8 +355,11 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
  <ellipse cx="30" cy="31" rx="6" ry="3.4" fill="#fff" opacity=".8" transform="rotate(-40 30 31)"/>
 </symbol>
 <symbol id="seven" viewBox="0 0 100 100">
- <use href="#p7" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="round"/><use href="#p7" fill="url(#gS)" stroke="#7a0a00" stroke-width="3" stroke-linejoin="round"/>
- <path d="M25 21H77" stroke="#ffc0b5" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ <use href="#p7" x="3" y="3" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/><use href="#p7" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+ <use href="#p7" x="3" y="3" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/><use href="#p7" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+ <use href="#p7" fill="url(#gS)"/><use href="#p7" fill="url(#gS2)"/>
+ <use href="#p7" fill="none" stroke="#ffe9a0" stroke-width="1.3" stroke-linejoin="round" opacity=".75"/>
+ <path d="M18 14H84" stroke="#fff6c8" stroke-width="2" stroke-linecap="round" opacity=".45"/>
 </symbol>
 <symbol id="star" viewBox="0 0 100 100"><g transform="translate(50 52) scale(1.12) translate(-50 -50)"><use href="#pst" fill="none" stroke="#000" stroke-width="15" stroke-linejoin="round"/><use href="#pst" fill="none" stroke="#d0101a" stroke-width="10" stroke-linejoin="round"/><use href="#pst" fill="url(#gStar)" stroke="#fff6c8" stroke-width="3" stroke-linejoin="round"/><path d="M50 12L44 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></g></symbol>
 <symbol id="star2" viewBox="0 0 100 100"><g transform="translate(50 52) scale(1.12) translate(-50 -50)"><use href="#pst" fill="none" stroke="#000" stroke-width="15" stroke-linejoin="round"/><use href="#pst" fill="none" stroke="#ff7a00" stroke-width="10" stroke-linejoin="round"/><use href="#pst" fill="url(#gStar)" stroke="#fff6c8" stroke-width="3" stroke-linejoin="round"/><path d="M50 12L44 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></g></symbol>
@@ -416,7 +421,7 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
 </main></div>
 
 <div class="ov" id="ovBig"><div class="big"><h2 id="bigT">WINNER</h2><div class="amt" id="bigA">€0,00</div><p id="bigP">Tik om verder te spelen</p></div></div>
-<div class="ov" id="ovInfo"><div class="card"><button class="x" data-close aria-label="Sluiten">×</button><h3>Uitbetalingen</h3><p>Bedragen bij je huidige inzet. Lijnwinsten tellen van links naar rechts, vanaf rol 1. Sterren betalen overal in het open deel.</p><div class="pt" id="pt"></div>
+<div class="ov" id="ovInfo"><div class="card"><button class="x" data-close aria-label="Sluiten">×</button><h3>Uitbetalingen</h3><p>Bedragen bij je huidige inzet. Lijnwinsten tellen van links naar rechts, vanaf rol 1. Sterren betalen overal in het open deel. Na een winst wordt de SPIN-knop groen: druk eerst op WINST CLAIMEN om je winst bij je saldo te zetten, en daarna opnieuw voor de volgende spin.</p><div class="pt" id="pt"></div>
  <h4>Sterren</h4><p>Een ster in het open deel opent extra rijen voor deze spin. Rijen die zo opengaan, tellen meteen mee, en ligt daar weer een ster, dan gaan er nog meer open. Maximaal 8 rijen en 20 lijnen.</p>
  <div class="stars-i"><div><svg viewBox="0 0 100 100"><use href="#star"/></svg>+1 rij<br>+3 lijnen</div><div><svg viewBox="0 0 100 100"><use href="#star2"/></svg>+2 rijen<br>+6 lijnen</div><div><svg viewBox="0 0 100 100"><use href="#star3"/></svg>+3 rijen<br>+9 lijnen</div></div>
  <h4>Lijnen</h4><p>5 vaste lijnen en tot 15 extra lijnen die opengaan via de sterren.</p><div class="lines-i" id="linesI"></div>
@@ -535,35 +540,45 @@ const jpVal=j=>({MINI:JPV.MINI,MINOR:JPV.MINOR,MAJOR:st.major,GRAND:st.grand})[j
 
 /* ---------- geluid ---------- */
 let AC=null;
-const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+let OUT=null;
+const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  if(AC){try{const a=AC,m=a.createGain();m.gain.value=.85;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.Q.value=.4;
+   const comp=a.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.25;
+   const rv=a.createConvolver(),len=Math.round(a.sampleRate*1.6),ir=a.createBuffer(2,len,a.sampleRate);
+   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+   rv.buffer=ir;const wet=a.createGain();wet.gain.value=.24;
+   m.connect(lp);lp.connect(comp);comp.connect(a.destination);lp.connect(rv);rv.connect(wet);wet.connect(comp);OUT=m}catch(e){OUT=null}}}
+ if(AC&&AC.state==='suspended')AC.resume();return AC};
+const dest=a=>OUT||a.destination;
 function tone(f,dur,type='sine',vol=.12,t0=0,slide){
+ if(type==='square'||type==='sawtooth'){type='triangle';vol*=.85}
  if(!st.snd)return;const a=ac();if(!a)return;const t=a.currentTime+t0;
  const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
- g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(dest(a));o.start(t);o.stop(t+dur+.05);
 }
 let NBUF=null;const nbuf=a=>{if(!NBUF){NBUF=a.createBuffer(1,Math.round(a.sampleRate*.2),a.sampleRate);const d=NBUF.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NBUF};
-function noiseHit(freq,q,vol,dur,type='bandpass',t0=0){if(!st.snd)return;const a=ac();if(!a)return;const t=a.currentTime+t0,s2=a.createBufferSource();s2.buffer=nbuf(a);const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s2.connect(f);f.connect(g);g.connect(a.destination);s2.start(t);s2.stop(t+dur+.02)}
+function noiseHit(freq,q,vol,dur,type='bandpass',t0=0){if(!st.snd)return;const a=ac();if(!a)return;const t=a.currentTime+t0,s2=a.createBufferSource();s2.buffer=nbuf(a);const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s2.connect(f);f.connect(g);g.connect(dest(a));s2.start(t);s2.stop(t+dur+.02)}
 // klokje met de boventonen die in de video te horen zijn (ca. 1 : 1,49 : 1,99 : 2,45 : 3,67)
-function bellT(f,vol,dur,t0=0){[[1,1],[1.49,.45],[1.99,.4],[2.45,.22],[3.67,.14]].forEach(([m,a2],i)=>tone(f*m,dur*(1-i*.12),'sine',vol*a2,t0))}
-const DMAJ=[1175,1319,1480,1568,1760,1976,2349,2637,2960,3136,3520,3951];
+function bellT(f,vol,dur,t0=0){[[1,1],[2,.32],[3,.1],[4.01,.05]].forEach(([m,a2],i)=>tone(f*m,dur*(1-i*.18),'sine',vol*a2,t0));tone(f/2,dur*.6,'sine',vol*.18,t0)}
+const DMAJ=[587,659,740,784,880,988,1175,1319,1480,1568,1760,1976];
 let RAT=0;
 const snd={
  spinEnd(){clearInterval(RAT);RAT=0},
- rattle(on){clearInterval(RAT);RAT=0;if(on){let k=0;RAT=setInterval(()=>{noiseHit(1700+(k%2)*220,3,.16,.022);tone(640+(k++%2)*60,.025,'triangle',.035)},68)}},
- zap(){noiseHit(3200,1.2,.18,.12,'highpass');tone(2200,.12,'sawtooth',.03,0,700);bellT(2349,.05,.35,.04)},
- spin(){noiseHit(900,.8,.12,.18,'lowpass');snd.rattle(true)},
- stop(c){noiseHit(2600,1,.32,.045,'highpass');tone(95,.13,'sine',.28);tone(1150,.02,'square',.03);if(c===4)snd.spinEnd()},
+ rattle(on){clearInterval(RAT);RAT=0;if(on){let k=0;RAT=setInterval(()=>{noiseHit(1050+(k%2)*120,4,.06,.03);tone(380+(k++%2)*40,.035,'triangle',.022)},72)}},
+ zap(){noiseHit(700,.7,.08,.18,'lowpass');tone(880,.18,'sine',.04,0,440);bellT(1175,.06,.45,.03)},
+ spin(){noiseHit(500,.7,.07,.22,'lowpass');snd.rattle(true)},
+ stop(c){tone(120,.16,'sine',.22,0,70);noiseHit(1300,2,.08,.04);tone(560-c*20,.06,'triangle',.03);if(c===4)snd.spinEnd()},
  win(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.08))},
  jingle(big){const n=big?[784,988,1175,1568,1976,2349]:[784,988,1175,1568];n.forEach((f,i)=>{tone(f,.22,'square',.045,i*.07);tone(f*2,.3,'sine',.05,i*.07)});tone(2093,.6,'sine',.07,n.length*.07);tone(2637,.6,'sine',.05,n.length*.07)},
- bell(i){bellT([1175,1480,1760,2349,1976][i%5],.07,.45)},
+ bell(i){bellT([587,740,880,1175,988][i%5],.07,.55)},
  trigger(){[0,.35].forEach(d=>tone(260,.5,'sawtooth',.05,d,1300));[523,659,784,1047,1319,1568,2093].forEach((f,i)=>{tone(f,.35,'square',.04,.8+i*.08);tone(f*2,.4,'sine',.05,.8+i*.08)});[1047,1319,1568,2093].forEach(f=>tone(f,1.4,'triangle',.06,1.45))},
- ball(n){bellT(DMAJ[Math.min(n-1,DMAJ.length-1)],.14,1.1);noiseHit(4000,1,.06,.05,'highpass')},
- tick(){tone(1400,.03,'square',.025)},
- up(n){const b=Math.max(0,n-3);[0,1,2,3].forEach(i=>bellT(DMAJ[Math.min(b+i*2,DMAJ.length-1)],.09,.6,i*.07))},
- orb(){bellT(1760,.12,.9)},
- coin(){bellT(2349,.06,.3)},
+ ball(n){bellT(DMAJ[Math.min(n-1,DMAJ.length-1)],.13,1.3)},
+ tick(){tone(988,.05,'sine',.018)},
+ up(n){const b=Math.max(0,n-3);[0,1,2,3].forEach(i=>bellT(DMAJ[Math.min(b+i*2,DMAJ.length-1)],.08,.7,i*.08))},
+ orb(){bellT(880,.12,1.1)},
+ coin(){bellT(1175,.06,.4)},
  fan(){[392,523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.4,'square',.05,i*.1));[523,659,784].forEach(f=>tone(f,1.2,'triangle',.06,.75))},
  bonus(){[262,330,392,523,392,523,659,784].forEach((f,i)=>tone(f,.22,'square',.05,i*.09))}
 };
@@ -593,9 +608,9 @@ function setRows(n){
 function hud(){
  const b=bet();
  {const nb=acc().bal,bx=$('#bDep');if(hud.lb!=null&&nb>hud.lb+1e-9){bx.classList.remove('bump');void bx.offsetWidth;bx.classList.add('bump')}hud.lb=nb}
- $('#bal').textContent=fmt(acc().bal);$('#bDep').classList.toggle('empty',!M()&&st.bal<BETS[0]);$('#bDep').disabled=!!M()||busy;$('#bet').textContent=fmt(b);
+ $('#bal').textContent=fmt(acc().bal);$('#bDep').classList.toggle('empty',!M()&&st.bal<BETS[0]);$('#bDep').disabled=!!M()||busy||pend>0;$('#bet').textContent=fmt(b);
  $('#vG').textContent=fmt(jpVal('GRAND'));$('#vMa').textContent=fmt(jpVal('MAJOR'));$('#vMi').textContent=fmt(jpVal('MINOR'));$('#vMn').textContent=fmt(jpVal('MINI'));
- {const A=acc();$('#bets').querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',i===A.bi);x.disabled=busy||(!!M()&&BETS[i]>A.bal+1e-9)})}
+ {const A=acc();$('#bets').querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',i===A.bi);x.disabled=busy||pend>0||(!!M()&&BETS[i]>A.bal+1e-9)})}
  $('#spin').classList.toggle('auto',auto);$('#sw').style.opacity=st.snd?1:.15;$('#bSnd').classList.toggle('on',st.snd);
  board();
 }
@@ -709,8 +724,18 @@ function spinReels(ng,b){
  })));
 }
 
+let pend=0;
+function claimMode(on){const S=$('#spin');S.classList.toggle('claim',on);S.querySelector('span').textContent=on?'WINST CLAIMEN':'SPIN';S.setAttribute('aria-label',on?'Winst claimen':'Draaien')}
+async function claim(){
+ if(busy||pend<=0)return;busy=true;hud();ac();
+ const A=acc(),from=A.bal,amt=pend,to=round(from+amt),t0=performance.now(),ms=Math.min(1600,500+amt/bet()*40);let lc=0;
+ await new Promise(res=>{const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,2);$('#bal').textContent=fmt(from+amt*e);$('#win').textContent=fmt(amt*(1-e));if(t-lc>85){snd.coin();lc=t}k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ A.bal=to;pend=0;save();claimMode(false);$('#win').textContent='';busy=false;hud();setMsg('PLACE YOUR BETS');
+ const m=M();if(m&&m.on){if(left()<=0){await sleep(400);endMatch()}else{await sleep(450);nextTurn()}}
+}
 async function spin(){
  if(busy)return;
+ if(pend>0){claim();return}
  const m=M();
  if(m&&left()<=0){endMatch();return}
  if(m&&m.paused!=null){m.end=Date.now()+m.paused;m.paused=null}
@@ -738,12 +763,14 @@ async function spin(){
  if(wins.length){
   showWins(wins);celebrate(wins,tot,b);
   await countTo([$('#win'),$('#wpA')],0,tot,Math.min(2200,600+tot/b*60),'bell');
-  A.bal=round(A.bal+tot);hud();
+  pend=round(pend+tot);hud();
   if(tot>=15*b)await bigWin(tot,b);
  }
  save();
  if(orbCount(G,R)>=6){await sleep(300);clearWin();await triggerFx();await bonus(b,A)}
- busy=false;$('#spin').classList.remove('go');save();hud();setMsg('PLACE YOUR BETS');
+ busy=false;$('#spin').classList.remove('go');save();
+ if(pend>0){$('#win').textContent=fmt(pend);claimMode(true);setMsg('DRUK OP WINST CLAIMEN');hud();return}
+ hud();setMsg('PLACE YOUR BETS');
  if(m&&m.on){if(left()<=0){await sleep(700);endMatch()}else{await sleep(wins.length?1200:650);nextTurn()}return}
  if(auto)setTimeout(()=>{if(auto&&!busy)spin()},wins.length?1100:300);
 }
@@ -833,7 +860,7 @@ async function bonus(b,A){
  const W=won(),map={GRAND:'#jG',MAJOR:'#jMa',MINOR:'#jMi',MINI:'#jMn'};
  for(const j of W){total=round(total+jpVal(j));const e=$(map[j]);zap(e,$('#wbox'));e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit');snd.fan();$('#win').textContent=fmt(total);await sl(700)}
  if(W.includes('GRAND'))st.grand=JPV.GRAND;if(W.includes('MAJOR'))st.major=JPV.MAJOR;
- A.bal=round(A.bal+total);save();hud();
+ pend=round(pend+total);save();hud();
  await bigWin(total,b,W.includes('GRAND')?'GRAND JACKPOT':W.includes('MAJOR')?'MAJOR JACKPOT':'WINNER');
  document.documentElement.classList.remove('inb');document.querySelectorAll('.jp em.pp i').forEach(d=>d.classList.remove('on'));
  grid.classList.remove('bonus');grid.querySelectorAll('.lk,.got,.fire').forEach(e=>e.classList.remove('lk','got','fire'));
@@ -1006,7 +1033,7 @@ function nextTurn(){
  save();clearWin();$('#win').textContent=fmt(0);render(bet());hud();showToast();snd.tick();
 }
 function endMatch(why){
- const m=M();if(!m)return;m.on=false;
+ const m=M();if(!m)return;if(pend>0){acc().bal=round(acc().bal+pend);pend=0;claimMode(false)}m.on=false;
  const res=m.p.map((p,i)=>({...p,i})).sort((a,b)=>b.bal-a.bal);
  const tie=res.length>1&&res[0].bal===res[1].bal;
  $('#endSub').textContent=why||(left()<=0?'De tijd is om!':'Wedstrijd beëindigd');
