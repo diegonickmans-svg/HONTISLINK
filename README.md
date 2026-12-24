@@ -37,6 +37,6 @@ De app opent dan schermvullend met een eigen icoon, en werkt na de eerste keer o
 Elk toestel bewaart zijn eigen saldo en jackpots.
 
 ## Een nieuwe versie zetten
-Vervang `index.html` (en bij deze versie ook `sw.js` en de nieuwe map `api`) in de GitHub-repository; Vercel zet de nieuwe versie automatisch online.
-Verhoog bij een nieuwe versie in `sw.js` de naam `hontislink-v29` naar `hontislink-v30` (enzovoort),
+Vervang `index.html` (en `sw.js`; de map `api` alleen als die nog niet op GitHub staat) in de GitHub-repository; Vercel zet de nieuwe versie automatisch online.
+Verhoog bij een nieuwe versie in `sw.js` de naam `hontislink-v30` naar `hontislink-v31` (enzovoort),
 zodat telefoons de oude versie niet blijven gebruiken.
