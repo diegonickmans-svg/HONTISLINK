@@ -598,6 +598,7 @@ body::after{content:"";position:fixed;left:50%;top:-30vmax;width:200vmax;height:
   <button class="m dep" id="bDep" aria-label="Speelgeld bijzetten"><small>Saldo</small><b id="bal"></b><i>+</i></button>
   <div class="m"><small>Inzet</small><b id="bet"></b></div>
   <div class="tools"><button class="rb" id="bInfo" aria-label="Uitbetalingen en regels"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+  <button class="rb" id="bRank" aria-label="Ranglijst"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 13v4M9 20.5h6M10 17h4v3.5h-4z"/></svg></button>
   <button class="rb" id="bSet" aria-label="Instellingen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="rb" id="bSnd" aria-label="Geluid aan of uit"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
  </div>
@@ -1394,7 +1395,7 @@ async function rkLoad(){
  }catch(e){L.textContent='';msg.textContent='De ranglijst is nu niet bereikbaar. Controleer je internetverbinding of probeer het later opnieuw.'}
 }
 function openRank(){$('#ovSet').classList.remove('on');$('#rkName').value=st.nick||'';rkMeLine();$('#ovRank').classList.add('on');if(st.nick)rkPush(true);setTimeout(rkLoad,st.nick?600:0)}
-$('#openRank').onclick=openRank;
+$('#openRank').onclick=openRank;$('#bRank').onclick=openRank;
 $('#rkForm').onsubmit=e=>{e.preventDefault();const I=$('#rkName'),v=I.value.trim().replace(/\s+/g,' ').slice(0,20);
  if(!v){I.classList.add('bad');return}I.classList.remove('bad');I.blur();st.nick=v;save();rkPush(true);setTimeout(rkLoad,700)};
 function openSet(){
